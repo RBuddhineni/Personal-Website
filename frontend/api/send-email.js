@@ -46,7 +46,7 @@ export default async function handler(req, res) {
 
     await transporter.sendMail({
       from: `"Portfolio Contact" <${user}>`,
-      to: user,
+      to: (process.env.CONTACT_TO || "").trim() || user,
       replyTo: name ? `"${name.replace(/"/g, "")}" <${email}>` : email,
       subject: `New message from ${name || "Visitor"}`,
       text: `From: ${name || "Visitor"} <${email}>\n\n${message}`,
