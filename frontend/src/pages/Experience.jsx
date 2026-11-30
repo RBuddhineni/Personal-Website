@@ -15,7 +15,7 @@ const experiences = [
     ],
   },
   {
-    role: "Senior Technical Analyst",
+    role: "Senior Technical Analyst - Michigan Ross Tech Plus Consulting",
     company: "Volkswagen Group of America",
     location: "Ann Arbor, MI",
     dates: "Sep 2026 – Present",
