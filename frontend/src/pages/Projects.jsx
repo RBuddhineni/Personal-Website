@@ -44,18 +44,6 @@ const projects = [
     status: "In progress",
   },
   {
-    title: "FratMap",
-    image: "/images/FratMap.png",
-    imagePosition: "left center",
-    category: "Mobile App",
-    description:
-      "A cross-platform mobile social app for college nightlife — featuring event discovery, friend grouping, live location sharing, and real-time coordination.",
-    award: "Selected for V1 Demo Day",
-    tags: "Swift · Firebase · Twilio · Google Maps API",
-    link: "https://github.com/RBuddhineni",
-    status: "In progress",
-  },
-  {
     title: "Yost Facilities Dashboard",
     image: "/images/Yost.png",
     category: "Dashboard · Client Work",
