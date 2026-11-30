@@ -1,41 +1,56 @@
-import ScrollIntro from "./components/ScrollIntro";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import ContactForm from "./components/ContactForm";
+import { useEffect } from "react";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import InteractiveBackground from "./components/InteractiveBackground";
+import SiteNav from "./components/SiteNav";
+import PageArrows from "./components/PageArrows";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import Experience from "./pages/Experience";
+import { PAGES, pageIndex, isTyping, visit } from "./routes";
 
 export default function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+  if (!isHome) visit.leftHome = true;
+
+  // ← / → switch between pages from anywhere on the site.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (isTyping(e)) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const i = pageIndex(location.pathname);
+      const next = e.key === "ArrowRight"
+        ? (i + 1) % PAGES.length
+        : (i - 1 + PAGES.length) % PAGES.length;
+      e.preventDefault();
+      navigate(PAGES[next].path);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [location.pathname, navigate]);
+
   return (
     <div className="app">
       <InteractiveBackground />
-      <ScrollIntro />
-      <Hero />
+      {!isHome && <SiteNav />}
 
-      <section id="about" className="section-wrapper">
-        <About />
-      </section>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </AnimatePresence>
 
-      <section id="projects" className="section-wrapper">
-        <Projects />
-      </section>
+      {!isHome && <PageArrows />}
 
-      <section id="experience" className="section-wrapper">
-        <Experience />
-      </section>
-
-      <section id="contact" className="section-wrapper">
-        <ContactForm />
-      </section>
-
-      <footer style={{
-        textAlign: "center",
-        padding: "40px",
-        background: "rgba(0,0,0,0.2)",
-        color: "#888"
-      }}>
-        <p>© {new Date().getFullYear()} Raghav Buddhineni. Built with React + Vite + Framer Motion</p>
+      <footer className="site-footer">
+        © {new Date().getFullYear()} Raghav Buddhineni
       </footer>
     </div>
   );
