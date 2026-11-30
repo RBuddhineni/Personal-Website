@@ -43,4 +43,4 @@ Built as my digital identity — a unified place to highlight my work, share my 
 🛠 Built With
 
 React + Vite + Framer Motion
-© 2025 Raghav Buddhineni
+© 2026 Raghav Buddhineni

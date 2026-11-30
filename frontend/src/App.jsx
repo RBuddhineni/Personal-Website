@@ -35,7 +35,7 @@ export default function App() {
         background: "rgba(0,0,0,0.2)",
         color: "#888"
       }}>
-        <p>© 2025 Raghav Buddhineni. Built with React + Vite + Framer Motion</p>
+        <p>© {new Date().getFullYear()} Raghav Buddhineni. Built with React + Vite + Framer Motion</p>
       </footer>
     </div>
   );
