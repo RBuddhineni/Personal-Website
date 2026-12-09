@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import Page from "../components/Page";
-import { RESUME_URL } from "../routes";
 
 // ─── Add new entries to the TOP of this array (most recent first) ───────────
 const experiences = [
@@ -53,23 +52,12 @@ const slide = (delay = 0) => ({
   transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-function ResumeButton() {
-  return (
-    <a className="btn-maize" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-      View Resume ↗
-    </a>
-  );
-}
-
 export default function Experience() {
   return (
     <Page className="experience">
-      <header className="page-head with-action">
-        <div>
-          <p className="page-kicker">03</p>
-          <h1 className="page-title">My Experience</h1>
-        </div>
-        <ResumeButton />
+      <header className="page-head">
+        <p className="page-kicker">03</p>
+        <h1 className="page-title">My Experience</h1>
       </header>
 
       <motion.div className="edu" {...slide(0)}>
@@ -99,11 +87,6 @@ export default function Experience() {
           </motion.div>
         ))}
       </div>
-
-      <motion.div className="resume-cta" {...slide(0)}>
-        <p>Want the full picture?</p>
-        <ResumeButton />
-      </motion.div>
     </Page>
   );
 }

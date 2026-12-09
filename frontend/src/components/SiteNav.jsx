@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { PAGES, RESUME_URL } from "../routes";
+import { PAGES } from "../routes";
 
 export default function SiteNav() {
   return (
@@ -17,9 +17,6 @@ export default function SiteNav() {
             {p.label}
           </NavLink>
         ))}
-        <a className="tab" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-          Resume ↗
-        </a>
       </nav>
     </header>
   );

@@ -24,8 +24,6 @@ Projects showcase with live demos and GitHub links
 
 About section highlighting background, interests, and story
 
-Downloadable resume (PDF)
-
 Functional contact form connected to email + social links
 
 Fully responsive, mobile-first design
