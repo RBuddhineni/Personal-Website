@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Page from "../components/Page";
 import ScrollIntro from "../components/ScrollIntro";
 import ContactForm from "../components/ContactForm";
-import { PAGES, RESUME_URL, visit } from "../routes";
+import { PAGES, visit } from "../routes";
 
 const fade = (delay) => ({
   initial: { opacity: 0, y: 16 },
@@ -44,10 +44,6 @@ export default function Home() {
               {p.label}
             </Link>
           ))}
-          <a className="banner-tab" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-            <span className="num">0{PAGES.length}</span>
-            Resume ↗
-          </a>
         </motion.nav>
 
         <motion.p className="banner-hint" {...fade(0.4)}>

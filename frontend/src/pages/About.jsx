@@ -21,34 +21,15 @@ export default function About() {
           <div className="photo-frame">
             <img src="/images/Raghav_Buddhineni_Photo.png" alt="Raghav Buddhineni" className="contain" />
           </div>
-          <div className="photo-frame">
-            <img src="/images/tennis.png" alt="Raghav playing tennis" />
-          </div>
         </motion.div>
 
         <motion.div className="about-text" {...rise(0.12, 30)}>
           <p>
-            My name is Raghav Buddhineni, and I grew up in <em>Nashua, New Hampshire</em>, where I
-            attended Nashua High School South and discovered how much I enjoy building things
-            and competing. Through DECA, robotics, and my nonprofit WonderBox, I learned that
-            I like creating solutions that help people and taking on challenges that actually
-            matter. A lot of who I am today comes from the community I had back home and the
-            experiences that pushed me to grow.
-          </p>
-          <p>
-            I am now a <em>Computer Science</em> student at the <em>University of Michigan</em>,
-            where I have met some of the most driven and like minded people I have ever been
-            around. Whether it is through classes, clubs, or late night conversations in
-            West Quad, I am constantly surrounded by people who want to build, innovate,
-            and make an impact. Being here has pushed me to think bigger, improve my skills,
-            and explore new ideas every day.
-          </p>
-          <p>
-            Right now I am exploring opportunities in <em>software development</em>,{" "}
-            <em>artificial intelligence</em>, and <em>tech consulting</em>. I want to work in a
-            space where I can combine technical problem solving with creativity and real world
-            impact, whether that comes from working at a startup, joining a team in industry, or
-            creating something of my own.
+            I'm a <em>Computer Science</em> student at the <em>University of Michigan</em> who
+            loves solving problems I'm passionate about, especially in <em>software
+            engineering</em> and <em>machine learning</em>. I like building things, digging into
+            hard problems, and learning something new along the way. Off the screen, you'll find
+            me playing intramural pickleball or grubbing at Chipotle.
           </p>
         </motion.div>
       </div>
