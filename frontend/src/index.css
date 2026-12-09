@@ -486,7 +486,7 @@ kbd {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(28px, 5vw, 64px);
-  align-items: start;
+  align-items: center;
 }
 
 .about-photos {
@@ -843,7 +843,7 @@ kbd {
   }
 
   .about-photos {
-    grid-template-columns: 1fr 1fr;
+    max-width: 360px;
   }
 
   .photo-frame img,
