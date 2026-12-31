@@ -12,15 +12,11 @@ Framer Motion – Scroll intro animation
 
 Vercel – Hosting and CI/CD deployments
 
-Nodemailer – Backend email handling for contact form
-
 ✨ Features
 
-Single page: about, experience, education, hobbies, food photos, and contact
+Single page: about, experience, education, hobbies, and food photos
 
 Scroll intro and an interactive particle background
-
-Contact form connected to email
 
 ✏️ Editing
 

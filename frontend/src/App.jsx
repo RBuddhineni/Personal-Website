@@ -3,7 +3,6 @@ import ScrollIntro from "./components/ScrollIntro";
 import SocialLinks from "./components/SocialLinks";
 import Entry from "./components/Entry";
 import Eats from "./components/Eats";
-import ContactForm from "./components/ContactForm";
 import { experience, hobbies } from "./content";
 
 export default function App() {
@@ -15,18 +14,15 @@ export default function App() {
 
         <main className="content">
           <section id="about" className="about">
-            <div>
-              <h1>Hi, I'm Raghav</h1>
-              <p>
-                I'm a Computer Science student at the University of Michigan who loves solving
-                problems I'm passionate about, especially in software engineering and machine
-                learning. I like building things, digging into hard problems, and learning
-                something new along the way. Off the screen, you'll find me playing intramural
-                pickleball or grubbing at Chipotle.
-              </p>
-              <SocialLinks />
-            </div>
-            <img src="/images/raghav.jpg" alt="Raghav Buddhineni" width="132" height="132" />
+            <h1>About Me</h1>
+            <p>
+              I'm a Computer Science student at the University of Michigan who loves solving
+              problems I'm passionate about, especially in software engineering and machine
+              learning. I like building things, digging into hard problems, and learning
+              something new along the way. Off the screen, you'll find me playing intramural
+              pickleball or grubbing at Chipotle.
+            </p>
+            <SocialLinks />
           </section>
 
           <section id="experience">
@@ -83,12 +79,6 @@ export default function App() {
           <section id="eats">
             <h2>Some of my best eats</h2>
             <Eats />
-          </section>
-
-          <section id="contact">
-            <h2>Contact Me</h2>
-            <SocialLinks />
-            <ContactForm />
           </section>
         </main>
       </div>
