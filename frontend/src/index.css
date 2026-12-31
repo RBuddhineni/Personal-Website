@@ -62,9 +62,9 @@ a:hover {
 .paddle {
   position: fixed;
   top: 0;
-  left: -18px;
-  width: 36px;
-  height: 75px;
+  left: -21px;
+  width: 42px;
+  height: 85px;
   transform-origin: 50% 0;
   pointer-events: none;
   visibility: hidden;

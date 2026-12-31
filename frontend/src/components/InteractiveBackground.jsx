@@ -3,8 +3,8 @@ import { useEffect, useRef } from "react";
 const BALL_RADIUS = 12;
 const CRUISE_SPEED = 0.7; // speed the balls settle back to after a hit
 const MAX_SPEED = 16;
-const FACE_RADIUS = 18; // half the width of the part of the paddle that hits
-const FACE_STRETCH = 9; // how far the face reaches past that, up and down the paddle
+const FACE_RADIUS = 21; // half the width of the part of the paddle that hits
+const FACE_STRETCH = 6; // how far the face reaches past that, up and down the paddle
 const PADDLE_AXIS = { x: 0.5, y: 0.866 }; // direction from the tip to the handle
 // The pointer is the tip of the paddle, so its face sits a little down and right.
 const FACE_OFFSET = { x: 13, y: 23 };
@@ -290,7 +290,7 @@ export default function InteractiveBackground() {
     <>
       <canvas ref={canvasRef} className="bg-canvas" aria-hidden="true" />
       <div ref={paddleRef} className="paddle" aria-hidden="true">
-        <img src="/images/paddle.png" alt="" width="36" height="75" />
+        <img src="/images/paddle.svg" alt="" width="42" height="85" />
       </div>
     </>
   );
