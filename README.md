@@ -16,7 +16,7 @@ Vercel – Hosting and CI/CD deployments
 
 Single page: about, experience, education, and food photos
 
-Scroll intro and an interactive particle background
+Scroll intro and a pickleball background you can hit around with a paddle cursor
 
 ✏️ Editing
 

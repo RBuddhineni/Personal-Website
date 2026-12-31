@@ -58,6 +58,33 @@ a:hover {
   z-index: 0;
 }
 
+/* Paddle cursor: the tip of the paddle is the click point */
+.paddle {
+  position: fixed;
+  top: 0;
+  left: -18px;
+  width: 36px;
+  height: 60px;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 2;
+}
+
+.paddle img {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.paddle-cursor .paddle {
+  visibility: visible;
+}
+
+.paddle-cursor,
+.paddle-cursor * {
+  cursor: none !important;
+}
+
 .app {
   position: relative;
   z-index: 1;

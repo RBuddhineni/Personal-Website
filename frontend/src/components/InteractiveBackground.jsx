@@ -1,149 +1,288 @@
 import { useEffect, useRef } from "react";
 
-// Full-viewport particle field that stays fixed behind every page.
-// Particles live in viewport coordinates, so the cursor pushes them around
-// no matter how far down the page you've scrolled. Click to send a shockwave.
+const BALL_RADIUS = 12;
+const CRUISE_SPEED = 0.7; // speed the balls settle back to after a hit
+const MAX_SPEED = 16;
+const FACE_RADIUS = 19; // the part of the paddle that hits
+// The pointer is the tip of the paddle, so its face sits a little down and right.
+const FACE_OFFSET = { x: 9, y: 16 };
+
+// Pickleballs bouncing around behind the page, plus a paddle cursor that hits them.
 export default function InteractiveBackground() {
   const canvasRef = useRef(null);
+  const paddleRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const paddle = paddleRef.current;
+    const paddleImage = paddle.firstChild;
     const ctx = canvas.getContext("2d");
+    const root = document.documentElement;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mouse = { x: -9999, y: -9999, active: false };
-    let particles = [];
-    let w = 0, h = 0, dpr = 1, raf = 0;
+    const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    const RADIUS = 160;   // cursor influence
-    const LINK = 125;     // particle-to-particle line distance
+    const face = { x: 0, y: 0, lastX: 0, lastY: 0, active: false };
+    let balls = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let swing = 0;
 
-    const seed = () => {
-      const count = Math.round(Math.min(90, Math.max(35, (w * h) / 22000)));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        drift: { x: (Math.random() - 0.5) * 0.35, y: (Math.random() - 0.5) * 0.35 },
-        r: Math.random() * 2.6 + 1.6,
-      }));
-    };
+    const ballImage = new Image();
 
-    const resize = () => {
-      const prevW = w, prevH = h;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!particles.length) seed();
-      else particles.forEach((p) => { p.x *= w / prevW; p.y *= h / prevH; });
-    };
-
-    const onMove = (e) => {
-      const pt = e.touches ? e.touches[0] : e;
-      mouse.x = pt.clientX;
-      mouse.y = pt.clientY;
-      mouse.active = true;
-    };
-    const onLeave = () => { mouse.active = false; mouse.x = mouse.y = -9999; };
-    const onClick = (e) => {
-      particles.forEach((p) => {
-        const dx = p.x - e.clientX, dy = p.y - e.clientY;
-        const d = Math.hypot(dx, dy) || 1;
-        if (d < 320) {
-          const f = (1 - d / 320) * 9;
-          p.vx += (dx / d) * f;
-          p.vy += (dy / d) * f;
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      if (!ballImage.complete) {
+        return;
+      }
+      // Fade balls that are behind the text so it stays easy to read.
+      const content = document.querySelector(".content")?.getBoundingClientRect();
+      for (const ball of balls) {
+        let opacity = 1;
+        if (
+          content &&
+          ball.x > content.left - BALL_RADIUS &&
+          ball.x < content.right + BALL_RADIUS &&
+          ball.y > content.top
+        ) {
+          opacity = 0.6;
         }
+        ball.opacity += (opacity - ball.opacity) * 0.08;
+        ctx.save();
+        ctx.globalAlpha = ball.opacity;
+        ctx.translate(ball.x, ball.y);
+        ctx.rotate(ball.angle);
+        ctx.drawImage(ballImage, -BALL_RADIUS, -BALL_RADIUS, BALL_RADIUS * 2, BALL_RADIUS * 2);
+        ctx.restore();
+      }
+    };
+
+    const addBalls = () => {
+      const count = Math.round(Math.min(24, Math.max(8, (width * height) / 60000)));
+      balls = Array.from({ length: count }, () => {
+        const direction = Math.random() * Math.PI * 2;
+        return {
+          x: BALL_RADIUS + Math.random() * (width - BALL_RADIUS * 2),
+          y: BALL_RADIUS + Math.random() * (height - BALL_RADIUS * 2),
+          vx: Math.cos(direction) * CRUISE_SPEED,
+          vy: Math.sin(direction) * CRUISE_SPEED,
+          angle: Math.random() * Math.PI * 2,
+          opacity: 1,
+        };
       });
     };
 
-    const step = () => {
-      ctx.clearRect(0, 0, w, h);
-
-      for (const p of particles) {
-        if (mouse.active) {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y;
-          const d = Math.hypot(dx, dy) || 1;
-          if (d < RADIUS) {
-            const f = (1 - d / RADIUS) * 1.1;
-            p.vx += (dx / d) * f;
-            p.vy += (dy / d) * f;
-          }
-        }
-        // ease back toward a gentle drift
-        p.vx += (p.drift.x - p.vx) * 0.04;
-        p.vy += (p.drift.y - p.vy) * 0.04;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
-      }
-
-      // lines between nearby particles
-      ctx.lineWidth = 1;
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) {
-            ctx.strokeStyle = `rgba(124, 108, 240, ${0.38 * (1 - Math.sqrt(d2) / LINK)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-        // faint threads to the cursor
-        if (mouse.active) {
-          const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-          if (d < RADIUS * 1.4) {
-            ctx.strokeStyle = `rgba(255, 203, 5, ${0.22 * (1 - d / (RADIUS * 1.4))})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
+    const resize = () => {
+      const oldWidth = width;
+      const oldHeight = height;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.imageSmoothingQuality = "high";
+      if (balls.length === 0) {
+        addBalls();
+      } else {
+        for (const ball of balls) {
+          ball.x *= width / oldWidth;
+          ball.y *= height / oldHeight;
         }
       }
-
-      ctx.fillStyle = "rgba(255, 203, 5, 0.75)";
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!reduceMotion) raf = requestAnimationFrame(step);
+      draw();
     };
 
+    const limitSpeed = (ball) => {
+      const speed = Math.hypot(ball.vx, ball.vy);
+      if (speed > MAX_SPEED) {
+        ball.vx *= MAX_SPEED / speed;
+        ball.vy *= MAX_SPEED / speed;
+      }
+    };
+
+    const hitWithPaddle = (ball, time) => {
+      // Check the whole path since the last frame so fast swipes don't skip over balls.
+      const pathX = face.x - face.lastX;
+      const pathY = face.y - face.lastY;
+      const pathLength = pathX * pathX + pathY * pathY;
+      let along = 1;
+      if (pathLength > 0) {
+        along = ((ball.x - face.lastX) * pathX + (ball.y - face.lastY) * pathY) / pathLength;
+        along = Math.min(1, Math.max(0, along));
+      }
+      const dx = ball.x - (face.lastX + pathX * along);
+      const dy = ball.y - (face.lastY + pathY * along);
+      const distance = Math.hypot(dx, dy);
+      if (distance >= FACE_RADIUS + BALL_RADIUS) {
+        return;
+      }
+
+      let normalX = 0;
+      let normalY = -1;
+      if (distance > 0) {
+        normalX = dx / distance;
+        normalY = dy / distance;
+      }
+      const paddleX = pathX / time;
+      const paddleY = pathY / time;
+      const closing = (ball.vx - paddleX) * normalX + (ball.vy - paddleY) * normalY;
+      if (closing < 0) {
+        ball.vx += normalX * (3 - closing * 1.4);
+        ball.vy += normalY * (3 - closing * 1.4);
+        limitSpeed(ball);
+        swing = 1;
+      }
+      // Move the ball just outside the paddle so it never gets stuck.
+      ball.x = face.lastX + pathX * along + normalX * (FACE_RADIUS + BALL_RADIUS);
+      ball.y = face.lastY + pathY * along + normalY * (FACE_RADIUS + BALL_RADIUS);
+    };
+
+    const bounceOffWalls = (ball) => {
+      if (ball.x < BALL_RADIUS) {
+        ball.x = BALL_RADIUS;
+        ball.vx = Math.abs(ball.vx);
+      } else if (ball.x > width - BALL_RADIUS) {
+        ball.x = width - BALL_RADIUS;
+        ball.vx = -Math.abs(ball.vx);
+      }
+      if (ball.y < BALL_RADIUS) {
+        ball.y = BALL_RADIUS;
+        ball.vy = Math.abs(ball.vy);
+      } else if (ball.y > height - BALL_RADIUS) {
+        ball.y = height - BALL_RADIUS;
+        ball.vy = -Math.abs(ball.vy);
+      }
+    };
+
+    const bounceOffEachOther = (first, second) => {
+      const dx = second.x - first.x;
+      const dy = second.y - first.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance === 0 || distance >= BALL_RADIUS * 2) {
+        return;
+      }
+      const normalX = dx / distance;
+      const normalY = dy / distance;
+      const overlap = (BALL_RADIUS * 2 - distance) / 2;
+      first.x -= normalX * overlap;
+      first.y -= normalY * overlap;
+      second.x += normalX * overlap;
+      second.y += normalY * overlap;
+
+      const closing = (first.vx - second.vx) * normalX + (first.vy - second.vy) * normalY;
+      if (closing > 0) {
+        first.vx -= closing * normalX;
+        first.vy -= closing * normalY;
+        second.vx += closing * normalX;
+        second.vy += closing * normalY;
+      }
+    };
+
+    const step = (now) => {
+      // 1 = one frame at 60fps, so the speed is the same on every screen.
+      const time = Math.min(3, Math.max(0.25, (now - lastTime) / 16.67));
+      lastTime = now;
+
+      for (const ball of balls) {
+        const speed = Math.hypot(ball.vx, ball.vy) || 0.01;
+        const newSpeed = speed + (CRUISE_SPEED - speed) * 0.012 * time;
+        ball.vx *= newSpeed / speed;
+        ball.vy *= newSpeed / speed;
+        ball.x += ball.vx * time;
+        ball.y += ball.vy * time;
+        ball.angle += ball.vx * 0.03 * time;
+        if (face.active) {
+          hitWithPaddle(ball, time);
+        }
+      }
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          bounceOffEachOther(balls[i], balls[j]);
+        }
+      }
+      for (const ball of balls) {
+        bounceOffWalls(ball);
+      }
+      face.lastX = face.x;
+      face.lastY = face.y;
+
+      draw();
+
+      swing *= Math.pow(0.86, time);
+      paddleImage.style.transform = `rotate(${swing * -28}deg)`;
+      frame = requestAnimationFrame(step);
+    };
+
+    const moveFace = (x, y) => {
+      face.x = x;
+      face.y = y;
+      if (!face.active) {
+        face.lastX = x;
+        face.lastY = y;
+        face.active = true;
+      }
+    };
+
+    const onMouseMove = (e) => {
+      if (!hasMouse) {
+        return;
+      }
+      moveFace(e.clientX + FACE_OFFSET.x, e.clientY + FACE_OFFSET.y);
+      paddle.style.transform = `translate(${e.clientX}px, ${e.clientY}px) rotate(-30deg)`;
+      root.classList.add("paddle-cursor");
+    };
+
+    const onTouchMove = (e) => {
+      moveFace(e.touches[0].clientX, e.touches[0].clientY);
+    };
+
+    const onLeave = () => {
+      face.active = false;
+      root.classList.remove("paddle-cursor");
+    };
+
+    const onMouseDown = () => {
+      swing = 1;
+    };
+
+    ballImage.onload = draw;
+    ballImage.src = "/images/pickleball.png";
     resize();
-    step();
+    if (!reduceMotion) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(step);
+    }
 
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onLeave);
-    document.addEventListener("mouseleave", onLeave);
-    window.addEventListener("click", onClick);
+    window.addEventListener("touchcancel", onLeave);
+    root.addEventListener("mouseleave", onLeave);
 
     return () => {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(frame);
+      root.classList.remove("paddle-cursor");
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onLeave);
-      document.removeEventListener("mouseleave", onLeave);
-      window.removeEventListener("click", onClick);
+      window.removeEventListener("touchcancel", onLeave);
+      root.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="bg-canvas" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={canvasRef} className="bg-canvas" aria-hidden="true" />
+      <div ref={paddleRef} className="paddle" aria-hidden="true">
+        <img src="/images/paddle.png" alt="" width="36" height="60" />
+      </div>
+    </>
+  );
 }
