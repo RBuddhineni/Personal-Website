@@ -8,5 +8,6 @@
   <path d="M47 170h26v64q0 6-6 6H53q-6 0-6-6z" fill="#fff"/>
   <path d="M47 191l26-7M47 205l26-7M47 219l26-7M47 233l26-7" stroke="#aab6d3" stroke-width="3"/>
   <path d="M37 4H83C104 4 116 17 116 38V106C116 126 106 137 93 144C81 150 76 158 74 168H46C44 158 39 150 27 144C14 137 4 126 4 106V38C4 17 16 4 37 4Z" fill="url(#face)" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path transform="translate(24 52) scale(.72)" d="M0 0H33L50 24L67 0H100V20H90V52H100V72H62V52H71V30L50 58L29 30V52H38V72H0V52H10V20H0Z" fill="#ffcb05"/>
   <rect x="43" y="164" width="34" height="11" rx="4" fill="#fff"/>
 </svg>
