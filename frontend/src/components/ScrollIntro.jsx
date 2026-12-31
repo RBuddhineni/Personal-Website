@@ -2,12 +2,12 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const LINES = [
-  { text: "Hi, I'm Raghav.", size: "clamp(2rem, 5.5vw, 4.2rem)", weight: 800 },
-  { text: "Student.",         size: "clamp(3rem, 9vw, 7rem)",     weight: 800 },
-  { text: "Builder.",         size: "clamp(3rem, 9vw, 7rem)",     weight: 800 },
-  { text: "Problem Solver.",  size: "clamp(2rem, 6vw, 4.8rem)",   weight: 800 },
-  { text: "CS @ Michigan.",   size: "clamp(2rem, 5.5vw, 4.2rem)", weight: 800 },
-  { text: "Welcome to my Portfolio.", size: "clamp(1.8rem, 5vw, 3.8rem)", weight: 800 },
+  { text: "Hi, I'm Raghav.", size: "clamp(2rem, 5.5vw, 4.2rem)", weight: 700 },
+  { text: "Student.",         size: "clamp(3rem, 9vw, 7rem)",     weight: 700 },
+  { text: "Builder.",         size: "clamp(3rem, 9vw, 7rem)",     weight: 700 },
+  { text: "Problem Solver.",  size: "clamp(2rem, 6vw, 4.8rem)",   weight: 700 },
+  { text: "CS @ Michigan.",   size: "clamp(2rem, 5.5vw, 4.2rem)", weight: 700 },
+  { text: "Welcome to my Portfolio.", size: "clamp(1.8rem, 5vw, 3.8rem)", weight: 700 },
 ];
 
 function Word({ progress, start, end, text, size, weight }) {
