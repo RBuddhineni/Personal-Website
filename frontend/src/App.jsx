@@ -65,8 +65,9 @@ export default function App() {
                 Nova Tech Consulting, Ascend Consulting, Tech4SocialGood
               </p>
               <p className="entry-text">
-                <strong>Coursework:</strong> Data Structures and Algorithms, Object-Oriented
-                Programming, Computer Organization, Discrete Math
+                <strong>Coursework:</strong> Programming and Introductory Data Structures, Data
+                Structures and Algorithms, Object-Oriented Programming, Computer Organization,
+                Discrete Math
               </p>
             </Entry>
           </section>
