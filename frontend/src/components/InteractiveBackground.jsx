@@ -3,9 +3,11 @@ import { useEffect, useRef } from "react";
 const BALL_RADIUS = 12;
 const CRUISE_SPEED = 0.7; // speed the balls settle back to after a hit
 const MAX_SPEED = 16;
-const FACE_RADIUS = 19; // the part of the paddle that hits
+const FACE_RADIUS = 18; // half the width of the part of the paddle that hits
+const FACE_STRETCH = 9; // how far the face reaches past that, up and down the paddle
+const PADDLE_AXIS = { x: 0.5, y: 0.866 }; // direction from the tip to the handle
 // The pointer is the tip of the paddle, so its face sits a little down and right.
-const FACE_OFFSET = { x: 9, y: 16 };
+const FACE_OFFSET = { x: 13, y: 23 };
 
 // Pickleballs bouncing around behind the page, plus a paddle cursor that hits them.
 export default function InteractiveBackground() {
@@ -113,8 +115,15 @@ export default function InteractiveBackground() {
         along = ((ball.x - face.lastX) * pathX + (ball.y - face.lastY) * pathY) / pathLength;
         along = Math.min(1, Math.max(0, along));
       }
-      const dx = ball.x - (face.lastX + pathX * along);
-      const dy = ball.y - (face.lastY + pathY * along);
+      let hitX = face.lastX + pathX * along;
+      let hitY = face.lastY + pathY * along;
+      // The face is longer than it is wide, so use the closest point along its length.
+      let slide = (ball.x - hitX) * PADDLE_AXIS.x + (ball.y - hitY) * PADDLE_AXIS.y;
+      slide = Math.min(FACE_STRETCH, Math.max(-FACE_STRETCH, slide));
+      hitX += PADDLE_AXIS.x * slide;
+      hitY += PADDLE_AXIS.y * slide;
+      const dx = ball.x - hitX;
+      const dy = ball.y - hitY;
       const distance = Math.hypot(dx, dy);
       if (distance >= FACE_RADIUS + BALL_RADIUS) {
         return;
@@ -136,8 +145,8 @@ export default function InteractiveBackground() {
         swing = 1;
       }
       // Move the ball just outside the paddle so it never gets stuck.
-      ball.x = face.lastX + pathX * along + normalX * (FACE_RADIUS + BALL_RADIUS);
-      ball.y = face.lastY + pathY * along + normalY * (FACE_RADIUS + BALL_RADIUS);
+      ball.x = hitX + normalX * (FACE_RADIUS + BALL_RADIUS);
+      ball.y = hitY + normalY * (FACE_RADIUS + BALL_RADIUS);
     };
 
     const bounceOffWalls = (ball) => {
@@ -281,7 +290,7 @@ export default function InteractiveBackground() {
     <>
       <canvas ref={canvasRef} className="bg-canvas" aria-hidden="true" />
       <div ref={paddleRef} className="paddle" aria-hidden="true">
-        <img src="/images/paddle.png" alt="" width="36" height="60" />
+        <img src="/images/paddle.png" alt="" width="36" height="75" />
       </div>
     </>
   );
