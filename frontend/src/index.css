@@ -63,10 +63,11 @@ a:hover {
   z-index: 1;
 }
 
+/* the negative margin slides the page in while the intro's last line fades */
 .content {
   position: relative;
   max-width: 720px;
-  margin: 0 auto;
+  margin: -50vh auto 0;
   padding: 96px 24px;
 }
 
