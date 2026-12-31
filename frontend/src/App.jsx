@@ -2,7 +2,7 @@ import InteractiveBackground from "./components/InteractiveBackground";
 import ScrollIntro from "./components/ScrollIntro";
 import SocialLinks from "./components/SocialLinks";
 import Entry from "./components/Entry";
-import Photos from "./components/Photos";
+import Eats from "./components/Eats";
 import ContactForm from "./components/ContactForm";
 import { experience, hobbies } from "./content";
 
@@ -80,9 +80,9 @@ export default function App() {
             <p className="hobbies">{hobbies.join(", ")}</p>
           </section>
 
-          <section id="photos">
-            <h2>Photos</h2>
-            <Photos />
+          <section id="eats">
+            <h2>Some of my best eats</h2>
+            <Eats />
           </section>
 
           <section id="contact">

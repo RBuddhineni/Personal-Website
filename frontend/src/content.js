@@ -54,3 +54,15 @@ export const hobbies = [
   "College football (Go Blue!)",
   "Matcha (non-performatively)",
 ];
+
+// area is the spot in the collage grid (see .eats in index.css).
+// position picks which part of the photo stays visible after cropping.
+export const eats = [
+  { name: "spicy-ramen", alt: "Spicy ramen with fried chicken", area: "a", position: "50% 75%" },
+  { name: "lattes", alt: "Two lattes with latte art", area: "b", position: "50% 55%" },
+  { name: "sushi", alt: "Sushi rolls with wasabi and ginger", area: "c", position: "50% 25%" },
+  { name: "cauliflower", alt: "Glazed cauliflower bites with scallions", area: "d", position: "50% 58%" },
+  { name: "tacos", alt: "Four tacos with lime", area: "e", position: "50% 92%" },
+  { name: "shoyu-ramen", alt: "Shoyu ramen with egg and nori", area: "f", position: "50% 50%" },
+  { name: "mango-drinks", alt: "Mango drinks, one in a parrot cup", area: "g", position: "50% 70%" },
+];

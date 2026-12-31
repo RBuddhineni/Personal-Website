@@ -16,7 +16,7 @@ Nodemailer – Backend email handling for contact form
 
 ✨ Features
 
-Single page: about, experience, education, hobbies, photos, and contact
+Single page: about, experience, education, hobbies, food photos, and contact
 
 Scroll intro and an interactive particle background
 
@@ -24,7 +24,7 @@ Contact form connected to email
 
 ✏️ Editing
 
-Page content lives in frontend/src/content.js. Drop images into frontend/src/photos and they appear in the Photos section.
+Page content lives in frontend/src/content.js. Food photos live in frontend/public/images/eats.
 
 🎯 Purpose
 
