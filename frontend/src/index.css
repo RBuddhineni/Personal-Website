@@ -192,11 +192,6 @@ h1 {
   border-radius: 8px;
 }
 
-/* Hobbies */
-.hobbies {
-  color: var(--soft);
-}
-
 /* Food collage: big left, wide middle, big right */
 .eats {
   display: grid;

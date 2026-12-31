@@ -46,15 +46,6 @@ export const experience = [
   },
 ];
 
-export const hobbies = [
-  "Pickleball",
-  "Chipotle",
-  "Brawl Stars",
-  "NBA (Celtics fan)",
-  "College football (Go Blue!)",
-  "Matcha (non-performatively)",
-];
-
 // area is the spot in the collage grid (see .eats in index.css).
 // position picks which part of the photo stays visible after cropping.
 export const eats = [

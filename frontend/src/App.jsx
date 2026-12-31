@@ -3,7 +3,7 @@ import ScrollIntro from "./components/ScrollIntro";
 import SocialLinks from "./components/SocialLinks";
 import Entry from "./components/Entry";
 import Eats from "./components/Eats";
-import { experience, hobbies } from "./content";
+import { experience } from "./content";
 
 export default function App() {
   return (
@@ -14,7 +14,7 @@ export default function App() {
 
         <main className="content">
           <section id="about" className="about">
-            <h1>About Me</h1>
+            <h1>Hey, I'm Raghav <span aria-hidden="true">👋</span></h1>
             <p>
               I'm a Computer Science student at the University of Michigan who loves solving
               problems I'm passionate about, especially in software engineering and machine
@@ -69,11 +69,6 @@ export default function App() {
                 Programming, Computer Organization, Discrete Math
               </p>
             </Entry>
-          </section>
-
-          <section id="hobbies">
-            <h2>My Hobbies</h2>
-            <p className="hobbies">{hobbies.join(", ")}</p>
           </section>
 
           <section id="eats">

@@ -14,7 +14,7 @@ Vercel – Hosting and CI/CD deployments
 
 ✨ Features
 
-Single page: about, experience, education, hobbies, and food photos
+Single page: about, experience, education, and food photos
 
 Scroll intro and an interactive particle background
 
