@@ -4,19 +4,7 @@ import SocialLinks from "./components/SocialLinks";
 import Entry from "./components/Entry";
 import Photos from "./components/Photos";
 import ContactForm from "./components/ContactForm";
-import { experience, projects, hobbies } from "./content";
-
-function ProjectTitle({ project }) {
-  if (project.url) {
-    return (
-      <a href={project.url} target="_blank" rel="noopener noreferrer">
-        {project.title}
-      </a>
-    );
-  } else {
-    return <span className="project-title">{project.title}</span>;
-  }
-}
+import { experience, hobbies } from "./content";
 
 export default function App() {
   return (
@@ -85,18 +73,6 @@ export default function App() {
                 Programming, Computer Organization, Discrete Math
               </p>
             </Entry>
-          </section>
-
-          <section id="projects">
-            <h2>Projects</h2>
-            <ul className="projects">
-              {projects.map((project) => (
-                <li key={project.title}>
-                  <ProjectTitle project={project} />
-                  <p>{project.description}</p>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section id="hobbies">

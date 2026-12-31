@@ -46,28 +46,6 @@ export const experience = [
   },
 ];
 
-export const projects = [
-  {
-    title: "ScopePlus",
-    description: "Chrome extension that turns Gradescope feedback into practice questions",
-    url: "https://github.com/RBuddhineni",
-  },
-  {
-    title: "Yost Facilities Dashboard",
-    description: "Facility check-ins for Yost staff in one place",
-  },
-  {
-    title: "Varroa Mite Detector",
-    description: "CNN that spots mites on honey bees",
-    url: "https://github.com/RBuddhineni/ML-Bee-Research",
-  },
-  {
-    title: "Face Detector",
-    description: "Face detection with OpenCV and Mediapipe",
-    url: "https://github.com/RBuddhineni/Face_Detection",
-  },
-];
-
 export const hobbies = [
   "Pickleball",
   "Chipotle",

@@ -16,7 +16,7 @@ Nodemailer – Backend email handling for contact form
 
 ✨ Features
 
-Single page: about, experience, education, projects, hobbies, photos, and contact
+Single page: about, experience, education, hobbies, photos, and contact
 
 Scroll intro and an interactive particle background
 

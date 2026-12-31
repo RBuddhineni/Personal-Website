@@ -203,31 +203,7 @@ h1 {
   border-radius: 8px;
 }
 
-/* Projects and hobbies */
-.projects {
-  list-style: none;
-}
-
-.projects li + li {
-  margin-top: 18px;
-}
-
-.projects a,
-.project-title {
-  font-weight: 500;
-}
-
-.projects a {
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.3);
-  text-underline-offset: 4px;
-}
-
-.projects p {
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
+/* Hobbies */
 .hobbies {
   color: var(--soft);
 }
