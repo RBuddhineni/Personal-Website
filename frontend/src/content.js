@@ -13,6 +13,8 @@ export const experience = [
     location: "Remote",
     dates: "Aug 2026 - Present",
     logo: "/images/logos/volkswagen.png",
+    description:
+      "Building an analytics tool that combines 12 years of parts data to help price aftermarket parts",
   },
   {
     role: "ML Research Intern @ HEIT Lab",
