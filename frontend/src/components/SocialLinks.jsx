@@ -3,7 +3,7 @@ import { links } from "../content";
 export default function SocialLinks() {
   return (
     <p className="social-links">
-      <span>rbuddhin[at]umich[dot]edu</span>
+      <a href="mailto:rbuddhin@umich.edu">rbuddhin[at]umich[dot]edu</a>
       {links.map((link) => (
         <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">
           {link.label}

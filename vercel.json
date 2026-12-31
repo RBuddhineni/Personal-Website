@@ -1,11 +1,5 @@
 {
-  "functions": {
-    "frontend/api/*.js": {
-      "runtime": "nodejs20.x"
-    }
-  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/frontend/api/$1" },
-    { "source": "/((?!api/|frontend/).*)", "destination": "/index.html" }
+    { "source": "/((?!frontend/).*)", "destination": "/index.html" }
   ]
 }
