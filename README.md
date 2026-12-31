@@ -8,9 +8,7 @@ React – Component-based UI framework
 
 Vite – Fast dev server and build tool
 
-Framer Motion – Page and component animations
-
-React Router DOM – Client-side navigation
+Framer Motion – Scroll intro animation
 
 Vercel – Hosting and CI/CD deployments
 
@@ -18,17 +16,15 @@ Nodemailer – Backend email handling for contact form
 
 ✨ Features
 
-Animated hero section with interactive portal-style navigation
+Single page: about, experience, education, hobbies, food photos, and contact
 
-Projects showcase with live demos and GitHub links
+Scroll intro and an interactive particle background
 
-About section highlighting background, interests, and story
+Contact form connected to email
 
-Functional contact form connected to email + social links
+✏️ Editing
 
-Fully responsive, mobile-first design
-
-Custom yellow/black theme with subtle glassmorphism effects
+Page content lives in frontend/src/content.js. Food photos live in frontend/public/images/eats.
 
 🎯 Purpose
 
