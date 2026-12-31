@@ -62,7 +62,7 @@ export default function App() {
             >
               <p className="entry-text">
                 <strong>Activities:</strong> Kappa Theta Pi (Professional Technology Fraternity),
-                Tech4SocialGood, Michigan Ross Tech Plus Consulting
+                Nova Tech Consulting, Ascend Consulting, Tech4SocialGood
               </p>
               <p className="entry-text">
                 <strong>Coursework:</strong> Data Structures and Algorithms, Object-Oriented
